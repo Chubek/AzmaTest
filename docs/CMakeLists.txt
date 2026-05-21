@@ -39,9 +39,16 @@ add_custom_target(docs-detect-renderer
 
 add_custom_target(docs
   COMMAND ${CMAKE_COMMAND} -E echo "Azma docs chapters: ${AZMA_DOC_CHAPTERS}"
-  DEPENDS docs-detect-renderer ${AZMA_DOC_CHAPTERS}
+  DEPENDS docs-detect-renderer ${AZMA_DOC_HTML_OUTPUTS}
   VERBATIM
 )
+
+add_custom_target(docs-html ALL
+  DEPENDS ${AZMA_DOC_HTML_OUTPUTS}
+)
+
+add_dependencies(docs-html docs-detect-renderer)
+add_dependencies(docs docs-html)
 
 add_custom_target(docs-render
   COMMAND sh -c "set -eu; renderer=$(cat \"${AZMA_DOCS_RENDERER_FILE}\"); sh \"${AZMA_DOCS_RENDER_SCRIPT}\" \"$renderer\" \"${AZMA_DOCS_HTML_DIR}\" ${AZMA_DOC_CHAPTERS_SHELL}"
