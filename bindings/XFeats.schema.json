@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://warble.ir:8000/XFeates.schema.json",
+  "title": "XFeats",
+  "type": "object",
+  "description": "Schema for XFeats or XFeatures used during language bindings.",
+  "required": [
+    "$version",
+    "$schema",
+    "$description",
+    "$languages",
+    "Python",
+    "Tcl",
+    "Ruby",
+    "D",
+    "Rust",
+    "Go",
+    "OCaml",
+    "Java",
+    "Guile"
+  ],
+  "properties": {
+    "$version": {
+      "type": "string",
+      "description": "Version of the XFeats document."
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "Schema URI reference."
+    },
+    "$description": {
+      "type": "string",
+      "description": "Human-readable description of the XFeats file."
+    },
+    "$languages": {
+      "type": "array",
+      "description": "List of supported binding languages.",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "Python",
+          "Tcl",
+          "Ruby",
+          "D",
+          "Rust",
+          "Go",
+          "OCaml",
+          "Java",
+          "Guile"
+        ]
+      }
+    },
+    "Python": {
+      "$ref": "#/$defs/languageFeatureList"
+    },
+    "Tcl": {
+      "$ref": "#/$defs/languageFeatureList"
+    },
+    "Ruby": {
+      "$ref": "#/$defs/languageFeatureList"
+    },
+    "D": {
+      "$ref": "#/$defs/languageFeatureList"
+    },
+    "Rust": {
+      "$ref": "#/$defs/languageFeatureList"
+    },
+    "Go": {
+      "$ref": "#/$defs/languageFeatureList"
+    },
+    "OCaml": {
+      "$ref": "#/$defs/languageFeatureList"
+    },
+    "Java": {
+      "$ref": "#/$defs/languageFeatureList"
+    },
+    "Guile": {
+      "$ref": "#/$defs/languageFeatureList"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "feature": {
+      "type": "object",
+      "description": "A single binding feature entry.",
+      "required": [
+        "id",
+        "name",
+        "category",
+        "description",
+        "example"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Machine-readable feature identifier.",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable feature name.",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "description": "Feature category.",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the feature.",
+          "minLength": 1
+        },
+        "example": {
+          "type": "string",
+          "description": "Example code or usage snippet.",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "languageFeatureList": {
+      "type": "array",
+      "description": "List of features for a language.",
+      "minItems": 10,
+      "items": {
+        "$ref": "#/$defs/feature"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+$version: 1.2.0
+$schema: http://warble.ir:8000/XFeates.schema.json
+$description: XFeats are features made during bindings
+$languages: [Python, Tcl, Ruby, D, Rust, Go, OCaml, Java, Guile]
+
+Python:
+  - id: decorators
+    name: Decorators
+    category: Metaprogramming
+    description: >
+      Adds decorators for metaprogramming in Python.
+      Decorators help apply pre-set config to classes and functions.
+    example: |
+      @foo("bar")
+      def a():
+          print("bar")
+
+  - id: dynamic-typing
+    name: Dynamic Typing
+    category: Type System
+    description: >
+      Python bindings can expose flexible APIs without requiring
+      explicit type annotations at call sites.
+    example: |
+      value = lib.parse("42")
+      print(value)
+
+Tcl:
+  - id: command-dispatch
+    name: Command Dispatch
+    category: Runtime
+    description: >
+      Tcl bindings often expose features through commands and string-based dispatch.
+    example: |
+      set result [xlib::parse "input"]
+
+  - id: embeddable-interpreter
+    name: Embeddable Interpreter
+    category: Integration
+    description: >
+      Tcl is easy to embed and can act as a lightweight scripting layer for bindings.
+    example: |
+      interp create xinterp
+
+Ruby:
+  - id: blocks
+    name: Blocks
+    category: Functional
+    description: >
+      Ruby bindings can use blocks for callbacks and iteration hooks.
+    example: |
+      x.each_item do |item|
+        puts item
+      end
+
+  - id: mixins
+    name: Mixins
+    category: Object Model
+    description: >
+      Modules can be mixed into bound classes to extend behavior cleanly.
+    example: |
+      module ExtraBehavior
+        def debug_name
+          "X: #{name}"
+        end
+      end
+
+D:
+  - id: compile-time-reflection
+    name: Compile-Time Reflection
+    category: Metaprogramming
+    description: >
+      D supports generating binding helpers using compile-time introspection.
+    example: |
+      static if (__traits(hasMember, T, "serialize")) {
+          writeln("serializable");
+      }
+
+  - id: native-c-interop
+    name: Native C Interop
+    category: FFI
+    description: >
+      D bindings can directly interoperate with C-style APIs efficiently.
+    example: |
+      extern(C) int xopen(const char* name);
+
+Rust:
+  - id: ownership-model
+    name: Ownership Model
+    category: Memory Safety
+    description: >
+      Rust bindings can encode resource lifetime and ownership safely.
+    example: |
+      let handle = XHandle::new()?;
+      handle.run();
+
+  - id: traits
+    name: Traits
+    category: Abstraction
+    description: >
+      Traits allow shared binding interfaces across multiple implementations.
+    example: |
+      trait Renderable {
+          fn render(&self);
+      }
+
+Go:
+  - id: goroutines
+    name: Goroutines
+    category: Concurrency
+    description: >
+      Go bindings can expose asynchronous operations using goroutines.
+    example: |
+      go client.Run()
+
+  - id: interfaces
+    name: Interfaces
+    category: Abstraction
+    description: >
+      Go interfaces help model pluggable behavior in generated bindings.
+    example: |
+      type Runner interface {
+          Run() error
+      }
+
+OCaml:
+  - id: pattern-matching
+    name: Pattern Matching
+    category: Functional
+    description: >
+      OCaml bindings often represent result variants and errors using algebraic types.
+    example: |
+      match result with
+      | Ok v -> print_endline v
+      | Error e -> print_endline e
+
+  - id: modules-functors
+    name: Modules and Functors
+    category: Modularity
+    description: >
+      OCaml provides strong module abstractions useful for organizing bindings.
+    example: |
+      module Make(X : sig val name : string end) = struct
+        let id = X.name
+      end
+
+Java:
+  - id: annotations
+    name: Annotations
+    category: Metadata
+    description: >
+      Java bindings can use annotations to configure runtime or generated behavior.
+    example: |
+      @BindName("xrun")
+      public void run() {}
+
+  - id: garbage-collection
+    name: Garbage Collection
+    category: Memory Management
+    description: >
+      Java bindings may rely on managed memory while wrapping native resources carefully.
+    example: |
+      try (XResource r = new XResource()) {
+          r.run();
+      }
+
+Guile:
+  - id: scheme-macros
+    name: Scheme Macros
+    category: Metaprogramming
+    description: >
+      Guile bindings can leverage Scheme macros to build concise wrapper APIs.
+    example: |
+      (define-syntax-rule (with-x obj body)
+        (begin body))
+
+  - id: repl-driven-extension
+    name: REPL-Driven Extension
+    category: Development
+    description: >
+      Guile enables interactive experimentation with bound features through the REPL.
+    example: |
+      (display (x-parse "demo"))
