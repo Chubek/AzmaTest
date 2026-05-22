@@ -123,8 +123,15 @@ cat extra/azmatest-skill/SKILL.md
 4. Render docs.
 5. Add or update tests with the AzmaTest skill.
 
+## Generating Bindings
+
+To generate a binding with the help SWIG, run `bash bindings/GenerateBindings.sh <language name> [--name] --output --xfeats XFEAT+`.
+
+The see a list of XFeatures, see `bindings/XFeats.yaml`.
+
 ## Troubleshooting
 
 - Missing docs renderer: install `pandoc`, `marked`, or `markdown`.
 - Build failures: rerun with `-DAZMA_ENABLE_WERROR=OFF` if your local compiler is stricter than the repo defaults.
 - Parse failures: inspect diagnostics printed by `Main.c`.
+
