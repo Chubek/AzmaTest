@@ -13,6 +13,8 @@ dist/
 out/
 bin/
 obj/
+build-*/
+build_*/
 *.o
 *.so
 *.a
